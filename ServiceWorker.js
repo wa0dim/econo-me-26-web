@@ -1,6 +1,6 @@
-const cacheName = "DefaultCompany-RentenLife-2.39";
+const cacheName = "DefaultCompany-RentenLife-2.40";
 
-const swVersion = "2.39";
+const swVersion = "2.40";
 
 // Die Seite fragt die Version ab und zeigt sie im Ladebildschirm an
 self.addEventListener('message', function (e) {
