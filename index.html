@@ -60,8 +60,9 @@
       <div id="wide-card" role="alertdialog" aria-modal="true" aria-labelledby="wide-title">
         <h2 id="wide-title">Nicht für 16:9 optimiert</h2>
         <p id="wide-text1">RentenLife ist für Handys im Hochformat gemacht. Im Vollbild auf einem breiten Bildschirm kann die Darstellung abweichen. Du kannst es trotzdem so spielen.</p>
-        <p id="wide-text2">Zurück zum festen Fenster kommst du mit F11 oder dem Wiederherstellen-Knopf des Fensters.</p>
+        <p id="wide-text2">Du kannst auch im Vollbild im Hochformat weiterspielen, mit Rändern links und rechts. Zurück zum festen Fenster kommst du mit F11 oder dem Wiederherstellen-Knopf des Fensters.</p>
         <button id="wide-confirm" type="button">Trotzdem im Vollbild spielen</button>
+        <button id="wide-decline" type="button">Im Hochformat weiterspielen</button>
       </div>
     </div>
     <script>
@@ -305,8 +306,10 @@
           }, 400);
         }
         // Vollbild oder maximiert: erst Warnung (Spiel bleibt solange im 9:16-Streifen), nach Bestaetigung
-        // fuellt das Spiel den ganzen Bildschirm. Beim Verlassen beginnt es wieder von vorn.
+        // fuellt das Spiel den ganzen Bildschirm. "Im Hochformat weiterspielen" laesst das Vollbild, das Spiel bleibt im
+        // 9:16-Streifen in der Mitte. Beim Verlassen des Vollbilds beginnt es wieder von vorn.
         var rlWideConfirmed = false;
+        var rlWideDeclined = false;
         function rlSetWide(on) {
           var root = document.documentElement;
           if (root.classList.contains("rl-wide") === on) return;
@@ -317,17 +320,22 @@
           var overlay = document.getElementById("wide-overlay");
           if (!rlIsFullOrMaximized()) {
             rlWideConfirmed = false;
+            rlWideDeclined = false;
             overlay.hidden = true;
             rlSetWide(false);
           } else if (rlWideConfirmed) {
             overlay.hidden = true;
             rlSetWide(true);
+          } else if (rlWideDeclined) {
+            overlay.hidden = true;
+            rlSetWide(false);
           } else {
             if (rlIsTablet) {
               document.getElementById("wide-title").textContent = "Nicht fürs Tablet-Format gemacht";
               document.getElementById("wide-text1").textContent = "RentenLife ist für Handys im Hochformat gemacht. Auf einem Tablet kann die Darstellung abweichen. Du kannst es trotzdem so spielen.";
-              document.getElementById("wide-text2").textContent = "Ohne Bestätigung bleibt das Spiel in einem schmalen Streifen in der Mitte.";
+              document.getElementById("wide-text2").textContent = "Du kannst auch im Hochformat in der Mitte weiterspielen, mit Rändern links und rechts.";
               document.getElementById("wide-confirm").textContent = "Trotzdem im ganzen Bild spielen";
+              document.getElementById("wide-decline").textContent = "Im Hochformat weiterspielen";
             }
             overlay.hidden = false;
           }
@@ -344,6 +352,10 @@
           document.addEventListener("fullscreenchange", rlOnWindowChange);
           document.getElementById("wide-confirm").addEventListener("click", function () {
             rlWideConfirmed = true;
+            rlUpdateWide();
+          });
+          document.getElementById("wide-decline").addEventListener("click", function () {
+            rlWideDeclined = true;
             rlUpdateWide();
           });
           setTimeout(function () { rlEnforceRatio(); rlUpdateWide(); }, 600); // App startet evtl. schon maximiert
@@ -565,7 +577,7 @@
 
         companyName: "DefaultCompany",
         productName: "RentenLife",
-        productVersion: "2.45",
+        productVersion: "2.46",
         // without this, files in Application.persistentDataPath (the save games) stay in memory only
         // and are gone after reloading the page; true writes them to IndexedDB when the file is closed
         autoSyncPersistentDataPath: true,
