@@ -578,7 +578,7 @@
 
         companyName: "DefaultCompany",
         productName: "RentenLife",
-        productVersion: "2.55",
+        productVersion: "2.56",
         // without this, files in Application.persistentDataPath (the save games) stay in memory only
         // and are gone after reloading the page; true writes them to IndexedDB when the file is closed
         autoSyncPersistentDataPath: true,
@@ -619,7 +619,7 @@
         requestAnimationFrame(function () { requestAnimationFrame(rlHideWithSound); });
       };
 
-      // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0, am 08.12. auf 6,7 s gekuerzt): startet bei 90 %
+      // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0, am 08.12. auf 5,5 s gekuerzt, ab 4,5 s ausgeblendet): startet bei 80 %
       // Ladefortschritt, der Ladebildschirm wartet, bis der Sound fast zu Ende ist, das Ausblenden (0,35 s) endet mit dem Sound.
       // Beim Tipp auf "Starten" wird er stumm kurz angespielt (rlPrimeStartSound), damit der Browser ihn spaeter ohne Tipp erlaubt.
       // Lautstaerke = Soundeffekte aus den Einstellungen (localStorage "rlSfx", setzt das Spiel). Blockiert der
@@ -636,7 +636,7 @@
           a.muted = true;
           var p = a.play();
           a.volume = Math.min(1, vol);
-          var stop = function () { if (rlStartSound === a) return; a.pause(); a.currentTime = 0; }; // laeuft er schon (90 %), nicht stoppen
+          var stop = function () { if (rlStartSound === a) return; a.pause(); a.currentTime = 0; }; // laeuft er schon (80 %), nicht stoppen
           if (p && p.then) p.then(stop, stop); else stop();
           rlStartAudio = a;
         } catch (e) { rlStartAudio = null; }
@@ -711,7 +711,7 @@
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          if (progress >= 0.9 && rlStartSound === null) rlPlayStartSound(); // Startsound ab 90 % (Wunsch Wadim, 08.12.)
+          if (progress >= 0.8 && rlStartSound === null) rlPlayStartSound(); // Startsound ab 80 % (Wunsch Wadim, 08.12.)
           if (progress < 1) {
             var pct = Math.round(100 * progress);
             progressBarFull.style.width = pct + "%";
