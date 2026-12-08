@@ -578,7 +578,7 @@
 
         companyName: "DefaultCompany",
         productName: "RentenLife",
-        productVersion: "2.53",
+        productVersion: "2.54",
         // without this, files in Application.persistentDataPath (the save games) stay in memory only
         // and are gone after reloading the page; true writes them to IndexedDB when the file is closed
         autoSyncPersistentDataPath: true,
@@ -616,41 +616,37 @@
       window.rlGameReady = function () {
         window.rlGameReadyFired = true;
         // zwei Browser-Frames abwarten, damit das erste Bild wirklich auf dem Schirm ist
-        requestAnimationFrame(function () { requestAnimationFrame(rlShowStartButton); });
+        requestAnimationFrame(function () { requestAnimationFrame(rlHideWithSound); });
       };
 
-      // Start-Knopf (Wunsch Wadim, 08.12.): Ist das Spiel fertig geladen, ersetzt "Starten" Balken und Prozent.
-      // Erst der Tipp spielt den Startsound (ein Tipp erlaubt den Ton in jedem Browser) und blendet den Ladebildschirm aus.
-      var rlStartShown = false;
-      var rlStartAudio = null; // beim Zeigen des Knopfs vorgeladen
-      function rlShowStartButton() {
-        if (rlStartShown || rlLoadingHidden) return;
-        rlStartShown = true;
-        document.getElementById("unity-progress-bar-empty").style.display = "none";
-        loadingPercent.style.display = "none";
-        try { rlStartAudio = new Audio("TemplateData/startup.mp3"); rlStartAudio.preload = "auto"; rlStartAudio.load(); } catch (e) {}
-        var btn = document.getElementById("loading-start");
-        btn.hidden = false;
-        btn.onclick = function () {
-          btn.disabled = true;
-          rlPlayStartSound();
-          // kurz warten, bis der Ton laeuft (duration bekannt), dann mit dem Sound ausblenden
-          setTimeout(rlHideWithSound, 150);
-        };
-      }
-
-      // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0, am 08.12. auf 6,7 s gekuerzt): startet beim Tipp auf
-      // "Starten", der Ladebildschirm wartet, bis der Sound fast zu Ende ist, das Ausblenden (0,35 s) endet mit dem Sound.
+      // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0, am 08.12. auf 6,7 s gekuerzt): startet bei 90 %
+      // Ladefortschritt, der Ladebildschirm wartet, bis der Sound fast zu Ende ist, das Ausblenden (0,35 s) endet mit dem Sound.
+      // Beim Tipp auf "Starten" wird er stumm kurz angespielt (rlPrimeStartSound), damit der Browser ihn spaeter ohne Tipp erlaubt.
       // Lautstaerke = Soundeffekte aus den Einstellungen (localStorage "rlSfx", setzt das Spiel). Blockiert der
       // Browser den Ton trotzdem, wird nicht gewartet.
-      var rlStartSound = null;
-      function rlPlayStartSound() {
+      var rlStartSound = null;   // null = noch nicht gespielt, false = aus oder blockiert
+      var rlStartAudio = null;   // beim Tipp vorbereitet
+      function rlPrimeStartSound() {
         try {
           var vol = parseFloat(localStorage.getItem("rlSfx"));
           if (isNaN(vol)) vol = 0.8;
-          if (vol <= 0) { rlStartSound = false; return; }
-          rlStartSound = rlStartAudio || new Audio("TemplateData/startup.mp3");
-          rlStartSound.volume = Math.min(1, vol);
+          if (vol <= 0) return;
+          var a = new Audio("TemplateData/startup.mp3");
+          a.preload = "auto";
+          a.muted = true;
+          var p = a.play();
+          a.volume = Math.min(1, vol);
+          var stop = function () { if (rlStartSound === a) return; a.pause(); a.currentTime = 0; }; // laeuft er schon (90 %), nicht stoppen
+          if (p && p.then) p.then(stop, stop); else stop();
+          rlStartAudio = a;
+        } catch (e) { rlStartAudio = null; }
+      }
+      function rlPlayStartSound() {
+        if (!rlStartAudio) { rlStartSound = false; return; }
+        try {
+          rlStartSound = rlStartAudio;
+          rlStartSound.muted = false;
+          rlStartSound.currentTime = 0;
           var p = rlStartSound.play();
           if (p && p.catch) p.catch(function () { rlStartSound = false; });
         } catch (e) { rlStartSound = false; }
@@ -690,15 +686,32 @@
 
       // Das Spiel wird erst geladen, wenn rlStartGame() aufgerufen wird
       // (installierte App oder bestaetigte Browser-Warnung, siehe oben).
+      // Start-Knopf (Wunsch Wadim, 08.12.): Zuerst steht nur "Starten" da. Der Tipp bereitet den Startsound vor,
+      // zeigt den Ladebalken und laedt erst dann das Spiel.
       var rlStarted = false;
       function startGame() {
       if (rlStarted) return;
       rlStarted = true;
+      var bar = document.getElementById("unity-progress-bar-empty");
+      var btn = document.getElementById("loading-start");
+      bar.style.display = "none";
+      loadingPercent.style.display = "none";
+      btn.hidden = false;
       loadingContainer.style.display = "flex";
+      btn.onclick = function () {
+        btn.hidden = true;
+        bar.style.display = "";
+        loadingPercent.style.display = "";
+        rlPrimeStartSound();
+        rlLoadGame();
+      };
+      }
+      function rlLoadGame() {
       var script = document.createElement("script");
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
+          if (progress >= 0.9 && rlStartSound === null) rlPlayStartSound(); // Startsound ab 90 % (Wunsch Wadim, 08.12.)
           if (progress < 1) {
             var pct = Math.round(100 * progress);
             progressBarFull.style.width = pct + "%";
@@ -712,7 +725,7 @@
         }).then((unityInstance) => {
           rlUnity = unityInstance;
           // Falls das Spiel nie "bereit" meldet (oder das erste Bild sehr lange braucht), zeigt der Timer den Start-Knopf nach 12 s trotzdem
-          setTimeout(rlShowStartButton, 12000);
+          setTimeout(rlHideLoading, 12000);
           try { sessionStorage.removeItem("rlAutoReload"); } catch (e) {}
         }).catch((message) => {
           // Kurze Lade- oder Netzfehler (zum Beispiel gleich nach einem Update, wenn die neuen Dateien noch nicht
