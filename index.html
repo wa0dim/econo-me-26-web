@@ -577,7 +577,7 @@
 
         companyName: "DefaultCompany",
         productName: "RentenLife",
-        productVersion: "2.49",
+        productVersion: "2.50",
         // without this, files in Application.persistentDataPath (the save games) stay in memory only
         // and are gone after reloading the page; true writes them to IndexedDB when the file is closed
         autoSyncPersistentDataPath: true,
@@ -606,6 +606,7 @@
       function rlHideLoading() {
         if (rlLoadingHidden) return;
         rlLoadingHidden = true;
+        window.rlLoadingDone = true; // ab jetzt darf die Musik im Spiel starten (RL_IsLoadingDone)
         loadingContainer.style.transition = "opacity 0.35s ease";
         loadingContainer.style.opacity = "0";
         loadingContainer.style.pointerEvents = "none";
@@ -614,8 +615,31 @@
       window.rlGameReady = function () {
         window.rlGameReadyFired = true;
         // zwei Browser-Frames abwarten, damit das erste Bild wirklich auf dem Schirm ist
-        requestAnimationFrame(function () { requestAnimationFrame(rlHideLoading); });
+        requestAnimationFrame(function () { requestAnimationFrame(rlHideWithSound); });
       };
+
+      // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0): startet bei 90 % Ladefortschritt, der Ladebildschirm
+      // wartet, bis der Sound fast zu Ende ist, das Ausblenden (0,35 s) endet mit dem Sound.
+      // Lautstaerke = Soundeffekte aus den Einstellungen (localStorage "rlSfx", setzt das Spiel). Blockiert der
+      // Browser den Ton (installierte App ohne Tippen), wird nicht gewartet.
+      var rlStartSound = null;
+      function rlPlayStartSound() {
+        try {
+          var vol = parseFloat(localStorage.getItem("rlSfx"));
+          if (isNaN(vol)) vol = 0.8;
+          if (vol <= 0) { rlStartSound = false; return; }
+          rlStartSound = new Audio("TemplateData/startup.mp3");
+          rlStartSound.volume = Math.min(1, vol);
+          var p = rlStartSound.play();
+          if (p && p.catch) p.catch(function () { rlStartSound = false; });
+        } catch (e) { rlStartSound = false; }
+      }
+      function rlHideWithSound() {
+        var a = rlStartSound;
+        if (!a || a.paused || a.ended || !isFinite(a.duration)) { rlHideLoading(); return; }
+        var left = (a.duration - a.currentTime) - 0.35;
+        if (left <= 0) rlHideLoading(); else setTimeout(rlHideLoading, left * 1000);
+      }
 
       // Zurueck-Taste von Android: Solange im Spiel ein "Zurueck"-Knopf sichtbar ist, liegt ein zusaetzlicher
       // Verlaufseintrag bereit. Drueckt man Zurueck, verbraucht das diesen Eintrag und das Spiel klickt den Knopf.
@@ -651,6 +675,7 @@
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
+          if (progress >= 0.9 && !rlStartSound) rlPlayStartSound(); // Startsound ab 90 % (Wunsch Wadim, 08.12.)
           if (progress < 1) {
             var pct = Math.round(100 * progress);
             progressBarFull.style.width = pct + "%";
