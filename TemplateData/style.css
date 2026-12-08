@@ -17,6 +17,9 @@ html.rl-wide { --rl-max-aspect: 100 }
 #unity-progress-bar-empty { margin-top: 32px; width: 100%; height: 10px; border-radius: 5px; background: rgba(38,48,59,0.15); overflow: hidden }
 #unity-progress-bar-full { width: 0%; height: 100%; border-radius: 5px; background: #26303b; transition: width 0.2s ease }
 #loading-percent { margin-top: 12px; font-size: 14px; opacity: 0.8 }
+#loading-start { display: block; width: 100%; box-sizing: border-box; min-height: 52px; margin-top: 32px; border: 0; border-radius: 12px; background: #26303b; color: #fff; font: inherit; font-size: 18px; font-weight: 600; cursor: pointer }
+#loading-start[hidden] { display: none }
+#loading-start:disabled { opacity: 0.6; cursor: default }
 #install-overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; background: rgba(38,48,59,0.45); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif }
 #install-overlay[hidden] { display: none }
 #install-card { box-sizing: border-box; width: 100%; max-width: 420px; max-height: 90%; overflow-y: auto; margin: 0 8px 8px; padding: 20px 20px 16px; border-radius: 16px; background: #fff; color: #26303b; box-shadow: 0 8px 30px rgba(0,0,0,0.25) }

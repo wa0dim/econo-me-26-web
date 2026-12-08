@@ -27,6 +27,7 @@
               <div id="unity-progress-bar-full"></div>
             </div>
             <div id="loading-percent">Wird geladen &hellip;</div>
+            <button id="loading-start" type="button" hidden>Starten</button>
           </div>
           <div id="loading-version" style="position:absolute;left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));font-size:11px;color:#9aa0a6;text-align:center;pointer-events:none"></div>
         </div>
@@ -577,7 +578,7 @@
 
         companyName: "DefaultCompany",
         productName: "RentenLife",
-        productVersion: "2.52",
+        productVersion: "2.53",
         // without this, files in Application.persistentDataPath (the save games) stay in memory only
         // and are gone after reloading the page; true writes them to IndexedDB when the file is closed
         autoSyncPersistentDataPath: true,
@@ -615,27 +616,50 @@
       window.rlGameReady = function () {
         window.rlGameReadyFired = true;
         // zwei Browser-Frames abwarten, damit das erste Bild wirklich auf dem Schirm ist
-        requestAnimationFrame(function () { requestAnimationFrame(rlHideWithSound); });
+        requestAnimationFrame(function () { requestAnimationFrame(rlShowStartButton); });
       };
 
-      // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0): startet bei 90 % Ladefortschritt, der Ladebildschirm
-      // wartet, bis der Sound fast zu Ende ist, das Ausblenden (0,35 s) endet mit dem Sound.
+      // Start-Knopf (Wunsch Wadim, 08.12.): Ist das Spiel fertig geladen, ersetzt "Starten" Balken und Prozent.
+      // Erst der Tipp spielt den Startsound (ein Tipp erlaubt den Ton in jedem Browser) und blendet den Ladebildschirm aus.
+      var rlStartShown = false;
+      var rlStartAudio = null; // beim Zeigen des Knopfs vorgeladen
+      function rlShowStartButton() {
+        if (rlStartShown || rlLoadingHidden) return;
+        rlStartShown = true;
+        document.getElementById("unity-progress-bar-empty").style.display = "none";
+        loadingPercent.style.display = "none";
+        try { rlStartAudio = new Audio("TemplateData/startup.mp3"); rlStartAudio.preload = "auto"; rlStartAudio.load(); } catch (e) {}
+        var btn = document.getElementById("loading-start");
+        btn.hidden = false;
+        btn.onclick = function () {
+          btn.disabled = true;
+          rlPlayStartSound();
+          // kurz warten, bis der Ton laeuft (duration bekannt), dann mit dem Sound ausblenden
+          setTimeout(rlHideWithSound, 150);
+        };
+      }
+
+      // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0, am 08.12. auf 6,7 s gekuerzt): startet beim Tipp auf
+      // "Starten", der Ladebildschirm wartet, bis der Sound fast zu Ende ist, das Ausblenden (0,35 s) endet mit dem Sound.
       // Lautstaerke = Soundeffekte aus den Einstellungen (localStorage "rlSfx", setzt das Spiel). Blockiert der
-      // Browser den Ton (installierte App ohne Tippen), wird nicht gewartet.
+      // Browser den Ton trotzdem, wird nicht gewartet.
       var rlStartSound = null;
       function rlPlayStartSound() {
         try {
           var vol = parseFloat(localStorage.getItem("rlSfx"));
           if (isNaN(vol)) vol = 0.8;
           if (vol <= 0) { rlStartSound = false; return; }
-          rlStartSound = new Audio("TemplateData/startup.mp3");
+          rlStartSound = rlStartAudio || new Audio("TemplateData/startup.mp3");
           rlStartSound.volume = Math.min(1, vol);
           var p = rlStartSound.play();
           if (p && p.catch) p.catch(function () { rlStartSound = false; });
         } catch (e) { rlStartSound = false; }
       }
+      var rlHideTries = 0;
       function rlHideWithSound() {
         var a = rlStartSound;
+        // Laenge noch unbekannt (Datei laedt noch): bis 2 s lang nachsehen
+        if (a && !a.paused && !a.ended && !isFinite(a.duration) && rlHideTries++ < 20) { setTimeout(rlHideWithSound, 100); return; }
         if (!a || a.paused || a.ended || !isFinite(a.duration)) { rlHideLoading(); return; }
         var left = (a.duration - a.currentTime) - 0.35;
         if (left <= 0) rlHideLoading(); else setTimeout(rlHideLoading, left * 1000);
@@ -675,7 +699,6 @@
       script.src = loaderUrl;
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
-          if (progress >= 0.9 && !rlStartSound) rlPlayStartSound(); // Startsound ab 90 % (Wunsch Wadim, 08.12.)
           if (progress < 1) {
             var pct = Math.round(100 * progress);
             progressBarFull.style.width = pct + "%";
@@ -688,8 +711,8 @@
           }
         }).then((unityInstance) => {
           rlUnity = unityInstance;
-          // Falls das Spiel nie "bereit" meldet (oder das erste Bild sehr lange braucht), blendet der Timer den Ladebildschirm nach 12 s trotzdem aus
-          setTimeout(rlHideLoading, 12000);
+          // Falls das Spiel nie "bereit" meldet (oder das erste Bild sehr lange braucht), zeigt der Timer den Start-Knopf nach 12 s trotzdem
+          setTimeout(rlShowStartButton, 12000);
           try { sessionStorage.removeItem("rlAutoReload"); } catch (e) {}
         }).catch((message) => {
           // Kurze Lade- oder Netzfehler (zum Beispiel gleich nach einem Update, wenn die neuen Dateien noch nicht
