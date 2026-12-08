@@ -1,77 +1,50 @@
 1
-00:00:00,000 --> 00:00:04,320
-Hi, I'm Nina and I'm a
-trade union secretary at DGB Youth.
-
-2
-00:00:05,440 --> 00:00:06,080
-Thank you very much.
-
-3
-00:00:06,080 --> 00:00:09,030
-That was already a perfect
-start, and we won't
-
-4
-00:00:09,030 --> 00:00:11,920
-beat around the bush for long now,
-
-5
-00:00:12,640 --> 00:00:15,240
-so I'd simply start
-with the first question.
-
-6
-00:00:15,820 --> 00:00:16,260
-Namely:
-
-7
-00:00:16,260 --> 00:00:20,120
+00:00:00,000 --> 00:00:03,860
 What should you look out for in a first job
 besides the salary,
 
-8
-00:00:20,120 --> 00:00:21,450
+2
+00:00:03,860 --> 00:00:05,190
 especially at our age?
 
-9
-00:00:23,500 --> 00:00:26,800
+3
+00:00:07,240 --> 00:00:10,540
 In the best case you make sure you have a
 training place with a collective agreement.
 
-10
-00:00:26,800 --> 00:00:29,220
+4
+00:00:10,540 --> 00:00:12,960
 A collective agreement can
 regulate not only the salary,
 
-11
-00:00:29,220 --> 00:00:31,160
+5
+00:00:12,960 --> 00:00:14,900
 but also everything beyond it.
 
-12
-00:00:31,400 --> 00:00:32,330
+6
+00:00:15,140 --> 00:00:16,070
 First, we know that
 
-13
-00:00:32,330 --> 00:00:35,870
+7
+00:00:16,070 --> 00:00:19,610
 when young people are employed under a collective agreement, not only young people,
 
-14
-00:00:35,870 --> 00:00:39,900
+8
+00:00:19,610 --> 00:00:23,640
 but people in general, they usually get
 13 percent more pay on average.
 
-15
-00:00:40,300 --> 00:00:43,120
+9
+00:00:24,040 --> 00:00:26,860
 That pays off not only at that moment,
 but also later.
 
-16
-00:00:43,780 --> 00:00:47,640
+10
+00:00:27,520 --> 00:00:31,380
 And a collective agreement can
 also regulate much, much more,
 
-17
-00:00:47,640 --> 00:00:52,440
+11
+00:00:31,380 --> 00:00:36,180
 for example also company
 pensions or other benefits.

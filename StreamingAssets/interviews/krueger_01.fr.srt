@@ -1,79 +1,51 @@
 1
-00:00:00,000 --> 00:00:04,320
-Salut, je suis Nina et je suis
-secrétaire syndicale à la DGB-Jugend.
-
-2
-00:00:05,440 --> 00:00:06,080
-Merci beaucoup.
-
-3
-00:00:06,080 --> 00:00:09,030
-C'était déjà un début parfait
-et nous n'allons pas
-
-4
-00:00:09,030 --> 00:00:11,920
-tourner autour du pot
-bien longtemps.
-
-5
-00:00:12,640 --> 00:00:15,240
-Alors je vais simplement
-commencer par la première question.
-
-6
-00:00:15,820 --> 00:00:16,260
-À savoir :
-
-7
-00:00:16,260 --> 00:00:20,120
+00:00:00,000 --> 00:00:03,860
 À quoi faut-il faire attention pour un premier poste,
 à part le salaire,
 
-8
-00:00:20,120 --> 00:00:21,450
+2
+00:00:03,860 --> 00:00:05,190
 surtout à notre âge ?
 
-9
-00:00:23,500 --> 00:00:26,800
+3
+00:00:07,240 --> 00:00:10,540
 Dans le meilleur des cas, on veille à avoir
 une place de formation avec convention collective.
 
-10
-00:00:26,800 --> 00:00:29,220
+4
+00:00:10,540 --> 00:00:12,960
 Une convention collective peut en effet
 régler non seulement le salaire,
 
-11
-00:00:29,220 --> 00:00:31,160
+5
+00:00:12,960 --> 00:00:14,900
 mais aussi tout ce qui va au-delà.
 
-12
-00:00:31,400 --> 00:00:32,330
+6
+00:00:15,140 --> 00:00:16,070
 Premièrement, nous savons :
 
-13
-00:00:32,330 --> 00:00:35,870
+7
+00:00:16,070 --> 00:00:19,610
 Quand des jeunes sont employés avec convention collective,
 et pas seulement les jeunes,
 
-14
-00:00:35,870 --> 00:00:39,900
+8
+00:00:19,610 --> 00:00:23,640
 mais en général, ils reçoivent en règle générale
 en moyenne 13 pour cent de salaire en plus.
 
-15
-00:00:40,300 --> 00:00:43,120
+9
+00:00:24,040 --> 00:00:26,860
 Cela paie non seulement sur le moment,
 mais aussi plus tard.
 
-16
-00:00:43,780 --> 00:00:47,640
+10
+00:00:27,520 --> 00:00:31,380
 Et une convention collective peut
 aussi régler beaucoup, beaucoup plus,
 
-17
-00:00:47,640 --> 00:00:52,440
+11
+00:00:31,380 --> 00:00:36,180
 par exemple aussi la retraite d'entreprise
 ou d'autres avantages.

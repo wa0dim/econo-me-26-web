@@ -1,79 +1,51 @@
 1
-00:00:00,000 --> 00:00:04,320
-Hola, soy Nina y soy
-secretaria sindical en la DGB-Jugend.
-
-2
-00:00:05,440 --> 00:00:06,080
-Muchas gracias.
-
-3
-00:00:06,080 --> 00:00:09,030
-Ha sido un comienzo perfecto
-y ahora tampoco queremos
-
-4
-00:00:09,030 --> 00:00:11,920
-andarnos mucho
-con rodeos.
-
-5
-00:00:12,640 --> 00:00:15,240
-Así que empezaría sin más
-con la primera pregunta.
-
-6
-00:00:15,820 --> 00:00:16,260
-Y es esta:
-
-7
-00:00:16,260 --> 00:00:20,120
+00:00:00,000 --> 00:00:03,860
 Además del sueldo, ¿en qué conviene fijarse
 en el primer puesto de trabajo,
 
-8
-00:00:20,120 --> 00:00:21,450
+2
+00:00:03,860 --> 00:00:05,190
 sobre todo a nuestra edad?
 
-9
-00:00:23,500 --> 00:00:26,800
+3
+00:00:07,240 --> 00:00:10,540
 Lo mejor es buscar un puesto de formación
 con convenio colectivo.
 
-10
-00:00:26,800 --> 00:00:29,220
+4
+00:00:10,540 --> 00:00:12,960
 Y es que un convenio colectivo
 puede regular no solo el sueldo,
 
-11
-00:00:29,220 --> 00:00:31,160
+5
+00:00:12,960 --> 00:00:14,900
 sino también todo lo demás.
 
-12
-00:00:31,400 --> 00:00:32,330
+6
+00:00:15,140 --> 00:00:16,070
 Primero, sabemos que:
 
-13
-00:00:32,330 --> 00:00:35,870
+7
+00:00:16,070 --> 00:00:19,610
 cuando los jóvenes tienen contrato con convenio,
 y no solo los jóvenes,
 
-14
-00:00:35,870 --> 00:00:39,900
+8
+00:00:19,610 --> 00:00:23,640
 sino en general, cobran de media
 un 13 por ciento más de sueldo.
 
-15
-00:00:40,300 --> 00:00:43,120
+9
+00:00:24,040 --> 00:00:26,860
 Eso compensa no solo en el momento,
 sino también más adelante.
 
-16
-00:00:43,780 --> 00:00:47,640
+10
+00:00:27,520 --> 00:00:31,380
 Y un convenio colectivo también
 puede regular muchísimas más cosas,
 
-17
-00:00:47,640 --> 00:00:52,440
+11
+00:00:31,380 --> 00:00:36,180
 por ejemplo, también la previsión
 de empresa para la vejez u otros beneficios.

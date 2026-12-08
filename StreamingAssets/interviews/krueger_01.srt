@@ -1,80 +1,51 @@
 1
-00:00:00,000 --> 00:00:04,320
-Hi, ich bin Nina und ich bin
-Gewerkschaftssekretärin bei der DGB-Jugend.
-
-2
-00:00:05,440 --> 00:00:06,080
-Vielen Dank.
-
-3
-00:00:06,080 --> 00:00:09,030
-Das war schon ein perfekter
-Anfang und wir würden jetzt
-
-4
-00:00:09,030 --> 00:00:11,920
-auch gar nicht so lange um
-den heißen Brei herumreden.
-
-5
-00:00:12,640 --> 00:00:15,240
-Darum würde ich jetzt einfach mal
-anfangen mit der ersten Frage.
-
-6
-00:00:15,820 --> 00:00:16,260
-Und zwar:
-
-7
-00:00:16,260 --> 00:00:20,120
+00:00:00,000 --> 00:00:03,860
 Woran sollte man bei der ersten Stelle
 außer dem Gehalt möglicherweise achten,
 
-8
-00:00:20,120 --> 00:00:21,450
+2
+00:00:03,860 --> 00:00:05,190
 vor allem in unserem Alter?
 
-9
-00:00:23,500 --> 00:00:26,800
+3
+00:00:07,240 --> 00:00:10,540
 Im besten Fall schaut man, dass man eine
 Ausbildungsstelle mit Tarifvertrag hat.
 
-10
-00:00:26,800 --> 00:00:29,220
+4
+00:00:10,540 --> 00:00:12,960
 Ein Tarifvertrag kann
 nämlich nicht nur das Gehalt,
 
-11
-00:00:29,220 --> 00:00:31,160
+5
+00:00:12,960 --> 00:00:14,900
 sondern auch alles darüber hinaus regeln.
 
-12
-00:00:31,400 --> 00:00:32,330
+6
+00:00:15,140 --> 00:00:16,070
 Erstens wissen wir:
 
-13
-00:00:32,330 --> 00:00:35,870
+7
+00:00:16,070 --> 00:00:19,610
 Wenn junge Menschen mit Tarif angestellt
 sind, nicht nur junge Menschen,
 
-14
-00:00:35,870 --> 00:00:39,900
+8
+00:00:19,610 --> 00:00:23,640
 sondern generell, bekommen sie in der Regel
 durchschnittlich 13 Prozent mehr Lohn.
 
-15
-00:00:40,300 --> 00:00:43,120
+9
+00:00:24,040 --> 00:00:26,860
 Das zahlt sich nicht nur in dem
 Moment, sondern auch später aus.
 
-16
-00:00:43,780 --> 00:00:47,640
+10
+00:00:27,520 --> 00:00:31,380
 Und ein Tarifvertrag kann
 auch viel, viel mehr regeln,
 
-17
-00:00:47,640 --> 00:00:52,440
+11
+00:00:31,380 --> 00:00:36,180
 zum Beispiel auch betriebliche
 Altersvorsorge oder andere Benefits.
-
