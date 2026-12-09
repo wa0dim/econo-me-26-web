@@ -578,7 +578,7 @@
 
         companyName: "DefaultCompany",
         productName: "RentenLife",
-        productVersion: "2.58",
+        productVersion: "2.59",
         // without this, files in Application.persistentDataPath (the save games) stay in memory only
         // and are gone after reloading the page; true writes them to IndexedDB when the file is closed
         autoSyncPersistentDataPath: true,
@@ -620,10 +620,10 @@
       };
 
       // Startsound (TemplateData/startup.mp3, Freesound 564237, CC0, am 08.12. auf 5,5 s gekuerzt, ab 4,5 s ausgeblendet): startet bei 80 %
-      // Ladefortschritt, der Ladebildschirm wartet, bis der Sound fast zu Ende ist, das Ausblenden (0,35 s) endet mit dem Sound.
+      // Ladefortschritt. Ist das Spiel bereit, wird er sofort ausgeblendet (rlHideWithSound), niemand wartet auf ihn.
       // Beim Tipp auf "Starten" wird er stumm kurz angespielt (rlPrimeStartSound), damit der Browser ihn spaeter ohne Tipp erlaubt.
       // Lautstaerke = Soundeffekte aus den Einstellungen (localStorage "rlSfx", setzt das Spiel). Blockiert der
-      // Browser den Ton trotzdem, wird nicht gewartet.
+      // Browser den Ton trotzdem, bleibt es still.
       var rlStartSound = null;   // null = noch nicht gespielt, false = aus oder blockiert
       var rlStartAudio = null;   // beim Tipp vorbereitet
       function rlPrimeStartSound() {
@@ -651,14 +651,19 @@
           if (p && p.catch) p.catch(function () { rlStartSound = false; });
         } catch (e) { rlStartSound = false; }
       }
-      var rlHideTries = 0;
+      // Spiel bereit: Ladebildschirm sofort ausblenden und den Startsound im selben Zug leise machen (Wunsch Wadim, 09.12.:
+      // nicht mehr auf das Ende der Musik warten). Ausblenden 0,6 s, danach anhalten. iPhone/Safari erlaubt keine
+      // Lautstaerke per Skript, dort stoppt der Sound nach den 0,6 s.
       function rlHideWithSound() {
+        rlHideLoading();
         var a = rlStartSound;
-        // Laenge noch unbekannt (Datei laedt noch): bis 2 s lang nachsehen
-        if (a && !a.paused && !a.ended && !isFinite(a.duration) && rlHideTries++ < 20) { setTimeout(rlHideWithSound, 100); return; }
-        if (!a || a.paused || a.ended || !isFinite(a.duration)) { rlHideLoading(); return; }
-        var left = (a.duration - a.currentTime) - 0.35;
-        if (left <= 0) rlHideLoading(); else setTimeout(rlHideLoading, left * 1000);
+        if (!a || a.paused || a.ended) return;
+        var start = a.volume, steps = 12, i = 0;
+        var t = setInterval(function () {
+          i++;
+          try { a.volume = Math.max(0, start * (1 - i / steps)); } catch (e) {}
+          if (i >= steps) { clearInterval(t); try { a.pause(); } catch (e) {} }
+        }, 50);
       }
 
       // Zurueck-Taste von Android: Solange im Spiel ein "Zurueck"-Knopf sichtbar ist, liegt ein zusaetzlicher
@@ -725,7 +730,7 @@
         }).then((unityInstance) => {
           rlUnity = unityInstance;
           // Falls das Spiel nie "bereit" meldet (oder das erste Bild sehr lange braucht), zeigt der Timer den Start-Knopf nach 12 s trotzdem
-          setTimeout(rlHideLoading, 12000);
+          setTimeout(rlHideWithSound, 12000);
           try { sessionStorage.removeItem("rlAutoReload"); } catch (e) {}
         }).catch((message) => {
           // Kurze Lade- oder Netzfehler (zum Beispiel gleich nach einem Update, wenn die neuen Dateien noch nicht
