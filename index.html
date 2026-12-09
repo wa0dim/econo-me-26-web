@@ -563,12 +563,15 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Web.loader.js";
+      // Die Build-Dateien heissen in jeder Version gleich. Ohne die Version in der Adresse mischte der
+      // Browser-Cache nach einem Update altes Programm mit neuen Daten (schwarzer Bildschirm, 09.12.).
+      var rlVersionQuery = "?v=" + encodeURIComponent("2.61");
+      var loaderUrl = buildUrl + "/Web.loader.js" + rlVersionQuery;
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Web.data.unityweb",
-        frameworkUrl: buildUrl + "/Web.framework.js.unityweb",
-        codeUrl: buildUrl + "/Web.wasm.unityweb",
+        dataUrl: buildUrl + "/Web.data.unityweb" + rlVersionQuery,
+        frameworkUrl: buildUrl + "/Web.framework.js.unityweb" + rlVersionQuery,
+        codeUrl: buildUrl + "/Web.wasm.unityweb" + rlVersionQuery,
         streamingAssetsUrl: "StreamingAssets",
 
         // If you have a custom web site structure, or want to place multiple Unity build instances on the same page,
@@ -578,7 +581,7 @@
 
         companyName: "DefaultCompany",
         productName: "RentenLife",
-        productVersion: "2.60",
+        productVersion: "2.61",
         // without this, files in Application.persistentDataPath (the save games) stay in memory only
         // and are gone after reloading the page; true writes them to IndexedDB when the file is closed
         autoSyncPersistentDataPath: true,
